@@ -1,0 +1,110 @@
+{
+  "tickets": [
+    {
+      "id": "TKT-001",
+      "customer": "John Anderson",
+      "email": "john.anderson@company.com",
+      "issue": "Cannot login to account",
+      "description": "User reports being unable to access their account. Receiving error 401 on login attempts. Issue started 2 hours ago.",
+      "status": "open",
+      "priority": "high",
+      "created": "2025-12-25T09:00:00Z",
+      "updated": "2025-12-25T09:00:00Z",
+      "responses": [
+        {
+          "author": "Support Agent - Sarah",
+          "date": "2025-12-25T09:15:00Z",
+          "message": "Hello John, thank you for contacting us. I'm looking into your login issue right now."
+        }
+      ]
+    },
+    {
+      "id": "TKT-002",
+      "customer": "Emma Wilson",
+      "email": "emma.wilson@techcorp.com",
+      "issue": "Billing discrepancy",
+      "description": "Customer was charged twice for the same subscription renewal. Requesting refund for the duplicate charge of $99.99.",
+      "status": "in-progress",
+      "priority": "high",
+      "created": "2025-12-25T08:30:00Z",
+      "updated": "2025-12-25T10:00:00Z",
+      "responses": [
+        {
+          "author": "Support Agent - Mike",
+          "date": "2025-12-25T08:45:00Z",
+          "message": "Hi Emma, I've located the duplicate charge in our system. Processing a refund now."
+        },
+        {
+          "author": "Support Agent - Mike",
+          "date": "2025-12-25T10:00:00Z",
+          "message": "Refund has been initiated. You should see the credit within 2-3 business days."
+        }
+      ]
+    },
+    {
+      "id": "TKT-003",
+      "customer": "Robert Chen",
+      "email": "r.chen@startupxyz.com",
+      "issue": "Feature request: Dark mode",
+      "description": "Requesting implementation of dark mode theme for the application to reduce eye strain during night usage.",
+      "status": "open",
+      "priority": "low",
+      "created": "2025-12-24T14:20:00Z",
+      "updated": "2025-12-24T14:20:00Z",
+      "responses": []
+    },
+    {
+      "id": "TKT-004",
+      "customer": "Lisa Martinez",
+      "email": "lisa.m@enterprises.com",
+      "issue": "API integration issue",
+      "description": "Getting 500 error when calling the users endpoint. Integration was working fine yesterday. API key is valid.",
+      "status": "in-progress",
+      "priority": "high",
+      "created": "2025-12-25T07:00:00Z",
+      "updated": "2025-12-25T10:30:00Z",
+      "responses": [
+        {
+          "author": "Support Agent - Alex",
+          "date": "2025-12-25T07:30:00Z",
+          "message": "Hi Lisa, I'm checking our API logs for errors. Found an issue with the users endpoint. Our team is working on a fix."
+        }
+      ]
+    },
+    {
+      "id": "TKT-005",
+      "customer": "James Thompson",
+      "email": "j.thompson@smallbiz.com",
+      "issue": "Password reset not working",
+      "description": "Password reset emails are not arriving. User has checked spam folder. Issue has been ongoing for 3 days.",
+      "status": "closed",
+      "priority": "medium",
+      "created": "2025-12-22T11:00:00Z",
+      "updated": "2025-12-25T09:30:00Z",
+      "responses": [
+        {
+          "author": "Support Agent - Sarah",
+          "date": "2025-12-22T12:00:00Z",
+          "message": "Found the issue - your email was on our blocked list due to a spam filter. I've cleared it."
+        },
+        {
+          "author": "Support Agent - Sarah",
+          "date": "2025-12-25T09:30:00Z",
+          "message": "Confirmed that password reset emails are now arriving successfully."
+        }
+      ]
+    },
+    {
+      "id": "TKT-006",
+      "customer": "Nicole Johnson",
+      "email": "nicole.j@mediacorp.com",
+      "issue": "Data export functionality",
+      "description": "Need to export user data in CSV format for compliance reporting. Current export feature doesn't work.",
+      "status": "open",
+      "priority": "medium",
+      "created": "2025-12-25T06:45:00Z",
+      "updated": "2025-12-25T06:45:00Z",
+      "responses": []
+    }
+  ]
+}

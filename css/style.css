@@ -1,0 +1,621 @@
+/* CSS styles for the Customer Support Ticket Dashboard */
+
+/* Basic reset for margins and paddings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container for the dashboard */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+}
+
+/* Header Section */
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+h1 {
+    color: #2d3748;
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Metrics Section */
+#metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.metric-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+    text-align: center;
+}
+
+.metric-card p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.metric-card .metric-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Filter Section */
+.filter-section {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+label {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+#status-filter {
+    padding: 10px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 1rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#status-filter:hover {
+    border-color: #667eea;
+}
+
+#status-filter:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Table Section */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+thead {
+    background: #f7fafc;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 0.95rem;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+}
+
+tbody tr:hover {
+    background: #f7fafc;
+    transform: translateX(5px);
+}
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-open {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.badge-in-progress {
+    background: #feebc8;
+    color: #7c2d12;
+}
+
+.badge-closed {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+/* Priority Indicators */
+.priority {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.priority-high {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.priority-medium {
+    background: #feebc8;
+    color: #7c2d12;
+}
+
+.priority-low {
+    background: #e6fffa;
+    color: #234e52;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+    padding: 12px 24px;
+    font-size: 1rem;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-view {
+    background: #667eea;
+    color: white;
+}
+
+.btn-view:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-close {
+    background: #e2e8f0;
+    color: #2d3748;
+}
+
+.btn-close:hover {
+    background: #cbd5e0;
+}
+
+.btn-save {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-save:hover {
+    background: #38a169;
+}
+
+/* Modal Styles */
+#ticket-details,
+#create-ticket-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+    justify-content: flex-end; /* side-panel default */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+.modal-content {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 450px;
+    background: white;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+}
+
+.modal-form {
+    position: relative;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 500px;
+    max-width: 90vw;
+    max-height: 90vh;
+    animation: scaleIn 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+/* Form Styles (shared) */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+/* Ensure the default form controls in the dashboard are consistent.
+   These are used by the main UI and will also apply to the create-ticket modal. */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.form-actions .btn {
+    flex: 1;
+    padding: 12px 16px;
+}
+
+/* Detail Group */
+.detail-group {
+    margin-bottom: 20px;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    color: #4a5568;
+    padding: 12px;
+    background: #f7fafc;
+    border-radius: 6px;
+    word-wrap: break-word;
+}
+
+.detail-value textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.detail-value select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* Responses Section */
+.responses-section {
+    margin-top: 30px;
+    border-top: 2px solid #e2e8f0;
+    padding-top: 25px;
+}
+
+.response-item {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+}
+
+.response-author {
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 5px;
+}
+
+.response-date {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-bottom: 10px;
+}
+
+.response-text {
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+/* Modal Actions */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    padding: 20px 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #718096;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .header-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #new-ticket-btn {
+        width: 100%;
+    }
+
+    #metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 100%;
+    }
+
+    .modal-form {
+        width: 100%;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+}
+
+/* ------------------------------------------------------------------
+   BEGIN: Minimal UI-only overrides for Create Ticket modal consistency
+   - Keep existing design tokens (colors, radius, spacing).
+   - Ensure #create-ticket-modal modal is centered and uses same form styles.
+   - No changes to JavaScript or HTML IDs.
+   ------------------------------------------------------------------ */
+
+/* FIX: Center create-ticket modal visually (the ticket details panel remains a side panel) */
+#create-ticket-modal {
+    /* override flex alignment for create-ticket modal only */
+    justify-content: center; /* CENTER the modal (was flex-end in default) */
+    align-items: center;     /* vertically center modal */
+}
+
+/* Ensure modal-overlay inside create-ticket-modal centers and prevents overflow */
+#create-ticket-modal .modal-overlay {
+    justify-content: center; /* double-ensure centering for overlay */
+    align-items: center;
+    padding: 20px;           /* safe spacing on small screens */
+}
+
+/* Use the same modal form size and border radius as other cards */
+#create-ticket-modal .modal-form {
+    width: 520px;            /* slightly wider but within design scale */
+    max-width: calc(100% - 40px);
+    border-radius: 10px;     /* match container radius */
+    overflow: auto;
+}
+
+/* Ensure modal header uses same padding/visuals (re-use .modal-header) */
+/* (no changes needed if markup uses .modal-header) */
+
+/* Form fields inside create-ticket modal should reuse existing form-group spacing.
+   The site already styles input/textarea/select globally; make a small override
+   to ensure inputs inside the modal match padding + border radius precisely. */
+#create-ticket-modal input,
+#create-ticket-modal textarea,
+#create-ticket-modal select {
+    /* Reuse existing input design tokens for perfect match */
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+    color: #2d3748;
+    font-size: 1rem;
+}
+
+/* Keep focus styles identical */
+#create-ticket-modal input:focus,
+#create-ticket-modal textarea:focus,
+#create-ticket-modal select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.08); /* subtle, same tone */
+}
+
+/* Labels in modal reuse form-group label styles - ensure spacing */
+#create-ticket-modal .form-group {
+    margin-bottom: 18px; /* slightly tighter but consistent */
+}
+
+/* Buttons: ensure primary and secondary sizing/spacing match dashboard */
+#create-ticket-modal .form-actions .btn {
+    padding: 12px 16px;
+    border-radius: 6px; /* consistent radius */
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Ensure the order is [Create Ticket] [Cancel] visually (form markup already uses this order).
+   Add a small visual gap and ensure primary color matches .btn-save or .btn-primary */
+#create-ticket-modal .form-actions .btn-save {
+    background: #48bb78; /* reuse existing save color */
+    color: white;
+}
+#create-ticket-modal .form-actions .btn-close {
+    background: #e2e8f0;
+    color: #2d3748;
+}
+
+/* Prevent any modal overflow issues on small screens */
+#create-ticket-modal .modal-form {
+    max-height: 85vh;
+}
+
+/* Final safety: ensure modal overlay sits above side panel if both opened */
+#create-ticket-modal,
+#create-ticket-modal .modal-overlay {
+    z-index: 2000;
+}
+
+/* ------------------------------------------------------------------
+   END: UI-only fixes for Create Ticket modal
+   ------------------------------------------------------------------ */
